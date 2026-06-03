@@ -240,6 +240,9 @@ contract MorphoMarketV1AdapterV2 is IMorphoMarketV1AdapterV2 {
                 }
             }
         } else if (oldAllocation == 0 && newAllocation > 0) {
+            for (uint256 i = 0; i < marketIds.length; i++) {
+                if (marketIds[i] == marketId) return;
+            }
             marketIds.push(marketId);
         }
     }
