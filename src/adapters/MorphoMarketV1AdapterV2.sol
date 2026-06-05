@@ -231,7 +231,7 @@ contract MorphoMarketV1AdapterV2 is IMorphoMarketV1AdapterV2 {
     }
 
     function updateList(bytes32 marketId, uint256 oldAllocation, uint256 newAllocation) internal {
-        if (oldAllocation > 0 && newAllocation == 0) {
+        if (oldAllocation > 0 && supplyShares[marketId] == 0) {
             for (uint256 i = 0; i < marketIds.length; i++) {
                 if (marketIds[i] == marketId) {
                     marketIds[i] = marketIds[marketIds.length - 1];
